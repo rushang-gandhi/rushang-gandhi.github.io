@@ -1,6 +1,6 @@
 # Rushang Gandhi — Modern Software Engineer Portfolio
 
-A sleek, responsive, and performance-optimized portfolio website for **Rushang Gandhi**, Software Engineer & Full-Stack Developer. Built according to modern web development standards with dark/light theming, an interactive developer terminal, architectural blueprints, project deep-dives, and smooth animations.
+A sleek, responsive, and performance-optimized portfolio website for **Rushang Gandhi**, Software Engineer & Full-Stack Developer. Built according to modern web development standards with a clean light theme, an interactive developer terminal, architectural blueprints, project deep-dives, and smooth animations.
 
 ---
 
@@ -23,8 +23,7 @@ Double-click `index.html` or open it with any web browser (Chrome, Firefox, Edge
 ## 🌟 Key Features
 
 1. **Modern Visual Aesthetics**:
-   - Deep slate/charcoal glassmorphism design with electric cyan, vibrant indigo, and emerald accents.
-   - Interactive Light / Dark theme toggle with persistent state (`localStorage`).
+   - Clean light glassmorphism design with electric cyan, vibrant indigo, and emerald accents.
    - Dynamic canvas particle network reacting subtly in the background.
    - Ambient gradient orbs and responsive glowing elements.
 
@@ -36,7 +35,7 @@ Double-click `index.html` or open it with any web browser (Chrome, Firefox, Edge
 
 3. **Interactive Developer Terminal (`⌘K` or `T`)**:
    - Built-in terminal console emulator designed for engineers and tech recruiters.
-   - Supported commands: `help`, `skills`, `projects`, `experience`, `architecture`, `whoami`, `contact`, `theme`, `cat resume`, and `sudo hire` (with easter egg confetti).
+   - Supported commands: `help`, `skills`, `projects`, `experience`, `architecture`, `whoami`, `contact`, `cat resume`, and `sudo hire` (with easter egg confetti).
    - Command history navigation using Up and Down arrow keys.
 
 4. **Production System Architecture Blueprint**:
@@ -67,7 +66,7 @@ Double-click `index.html` or open it with any web browser (Chrome, Firefox, Edge
    - Highlights for education (*Bachelor of Computer Engineering, Charotar University*) and certifications (*IIT Patna Advanced Certification in Cloud Computing & DevOps - Ethans Tech (Pursuing)*, *Full Stack Developer - Beyond Engineering Designs*, *SQL Basic - HackerRank*).
 
 8. **Contact & Direct Actions**:
-   - 1-click clipboard copy for Email (`rushangdgandhi@gmail.com`) and Phone (`+91 9510818340`) with instant toast alerts.
+   - 1-click clipboard copy for Email (`rushangdgandhi@gmail.com`) with instant toast alerts.
    - Instant WhatsApp chat link and direct LinkedIn / GitHub profiles.
    - Interactive message form that formats inquiries directly into the user's email client.
 
@@ -126,7 +125,6 @@ pm2 start server.js --name "rushang-portfolio"
 - **Name:** Rushang Gandhi
 - **Role:** Software Engineer
 - **Location:** Pune, Maharashtra, India
-- **Phone:** +91 9510818340
 - **Email:** [rushangdgandhi@gmail.com](mailto:rushangdgandhi@gmail.com)
 - **LinkedIn:** [linkedin.com/in/rushang-gandhi-5872b6352](https://www.linkedin.com/in/rushang-gandhi-5872b6352/)
 - **GitHub:** [github.com/rushang-gandhi](https://github.com/rushang-gandhi)

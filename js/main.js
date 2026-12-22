@@ -4,7 +4,6 @@
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
   initParticleCanvas();
   initTypewriter();
   initNavigation();
@@ -20,54 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initKeyboardShortcuts();
 });
-
-// ==========================================================================
-// Theme Management (Dark / Light)
-// ==========================================================================
-function initTheme() {
-  const themeToggle = document.getElementById('theme-toggle');
-  const savedTheme = localStorage.getItem('rg_theme') || 'dark';
-
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  updateThemeIcon(savedTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('rg_theme', newTheme);
-      updateThemeIcon(newTheme);
-      showToast(`Switched to ${newTheme} theme`);
-    });
-  }
-}
-
-function updateThemeIcon(theme) {
-  const themeToggle = document.getElementById('theme-toggle');
-  if (!themeToggle) return;
-  if (theme === 'light') {
-    themeToggle.innerHTML = `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>`;
-    themeToggle.setAttribute('title', 'Switch to Dark Mode (Press M)');
-  } else {
-    themeToggle.innerHTML = `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line>
-        <line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-      </svg>`;
-    themeToggle.setAttribute('title', 'Switch to Light Mode (Press M)');
-  }
-}
 
 // ==========================================================================
 // Interactive Canvas Particle Network
@@ -640,7 +591,6 @@ function initTerminal() {
         appendTerminalLine('  contact        - Direct contact channels & social links');
         appendTerminalLine('  whoami         - Rushang Gandhi bio & engineer profile');
         appendTerminalLine('  cat resume     - View complete resume data');
-        appendTerminalLine('  theme          - Toggle between dark & light themes');
         appendTerminalLine('  sudo hire      - Unlock engineer hiring sequence 🚀');
         appendTerminalLine('  clear          - Clear terminal output');
         break;
@@ -689,10 +639,8 @@ function initTerminal() {
       case 'contact':
         appendTerminalLine('=== DIRECT CONTACT CHANNELS ===', 'accent');
         appendTerminalLine(`Email:    ${portfolioData.personal.email}`);
-        appendTerminalLine(`Phone:    ${portfolioData.personal.phone}`);
         appendTerminalLine(`LinkedIn: ${portfolioData.personal.linkedin}`);
         appendTerminalLine(`GitHub:   ${portfolioData.personal.github}`);
-        appendTerminalLine(`WhatsApp: ${portfolioData.personal.whatsapp}`);
         break;
 
       case 'cat resume':
@@ -701,21 +649,12 @@ function initTerminal() {
         openResumeModal();
         break;
 
-      case 'theme':
-        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-        const next = cur === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('rg_theme', next);
-        updateThemeIcon(next);
-        appendTerminalLine(`Switched theme to: ${next}`, 'success');
-        break;
-
       case 'sudo hire':
       case 'sudo hire rushang':
       case 'hire':
         appendTerminalLine('✨ [ACCESS GRANTED]: Initiating high-velocity engineering sequence...', 'success');
         appendTerminalLine('🚀 Rushang Gandhi is ready to engineer resilient backends, APIs & web apps for your team!');
-        appendTerminalLine('🎉 Please reach out at rushangdgandhi@gmail.com or +91 9510818340.');
+        appendTerminalLine('🎉 Please reach out at rushangdgandhi@gmail.com.');
         triggerConfetti();
         showToast('🎉 Let\'s build something extraordinary together!');
         break;
@@ -958,11 +897,6 @@ function initKeyboardShortcuts() {
     } else if (e.key.toLowerCase() === 't' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
       e.preventDefault();
       openTerminal();
-    } else if (e.key.toLowerCase() === 'm' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-      // Toggle theme with M
-      e.preventDefault();
-      const themeToggle = document.getElementById('theme-toggle');
-      if (themeToggle) themeToggle.click();
     }
   });
 }
